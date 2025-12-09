@@ -1,6 +1,7 @@
 # Short Responses
 
 For this short response assignment, aim to write a response with the following qualities (your instructor will give you feedback on these areas):
+
 - [] Addresses all parts of the prompt
 - [] Accurately uses relevant technical terminology
 - [] Is free of grammar and spelling mistakes (double check with grammarly!)
@@ -20,20 +21,20 @@ playlist2.songCount = 15;
 console.log(playlist1.songCount);
 ```
 
-Part A: What will be logged to the console? Why?
+- Part A: What will be logged to the console? Why?
 
-Part B: How would you modify the code so that reassigning `playlist2.songCount` does NOT affect `playlist1`.songCount? Write the corrected code below your response (we've provided the broken code again for you to fix).
+- Part B: How would you modify the code so that reassigning `playlist2.songCount` does NOT affect `playlist1`.songCount? Write the corrected code below your response (we've provided the broken code again for you to fix).
 
 ### Response 1
 
-Your response...
+Part A: the number 15 will be logged to the console. Because on line 2 `const playlist2 = playlist1;` we are **passing by reference**, so both variables `playlist2` and `playlist1` point to the same object.
 
 **Corrected Code:**
 
 ```js
 // fix this!
 const playlist1 = { name: "My Favorites", songCount: 10 };
-const playlist2 = playlist1;
+const playlist2 = { ...playlist1 };
 playlist2.songCount = 15;
 console.log(playlist1.songCount);
 ```
@@ -47,7 +48,7 @@ const students = [
   { name: "Maya", grade: 92, passed: true },
   { name: "Jamal", grade: 78, passed: true },
   { name: "Destiny", grade: 88, passed: true },
-  { name: "Marcus", grade: 95, passed: true }
+  { name: "Marcus", grade: 95, passed: true },
 ];
 ```
 
@@ -60,7 +61,10 @@ For each task below, identify which array method (forEach, filter, map, find, or
 
 ### Response 2
 
-Your response...
+1. `filter`
+2. `find`
+3. `reduce`
+4. `map`
 
 ---
 
@@ -71,7 +75,7 @@ We should expect that the code below prints the array `[ 'A', 'B', 'C', 'D' ]` b
 Explain why this error occurs, how to fix it, and provide a suggestion for how to avoid this error in the future.
 
 ```js
-const letters = ['a', 'b', 'c', 'd'];
+const letters = ["a", "b", "c", "d"];
 const capitalize = (str) => str.toUpperCase();
 
 const upperCaseLetters = letters.map(capitalize());
@@ -82,7 +86,7 @@ console.log(upperCaseLetters);
 
 ### Response 3
 
-Your response...
+This error occurs because we are **invoking** the **callback function** `capitalize` when being passed as an **argument** to `map()`. We can fix it by removing the `()` after `capitalize` so we are now passing it without invoking it. I would suggest not assigning the callback function to a **variable**, but instead defining it inside of our **HOM function**.
 
 ---
 
@@ -94,7 +98,7 @@ Given this code:
 const orders = [
   { id: 1, total: 45 },
   { id: 2, total: 23 },
-  { id: 3, total: 67 }
+  { id: 3, total: 67 },
 ];
 
 const grandTotal = orders.reduce((sum, order) => {
@@ -105,10 +109,14 @@ const grandTotal = orders.reduce((sum, order) => {
 - Part A: What will `grandTotal` equal after this code runs?
 - Part B: Explain what the `0` at the end of the reduce method does. Why is it important?
 - Part C: Walk through what happens in the FIRST iteration of reduce:
-    - What is the value of sum?
-    - What is the value of order?
-    - What gets returned?
+  - What is the value of sum?
+  - What is the value of order?
+  - What gets returned?
 
 ### Response 4
 
-Your response...
+- Part A: 135
+
+- Part B: The `0` passed as the last argument represents the value of `sum` on the first **iteration** of the `reduce` method. It is important to include `0` because, if it's not included the value of `sum` on the first iteration would be `order[0]` which is not a number, but an **object**.
+
+- Part C: In the first iteration of `reduce` the value of `sum` is 0, the value of `order` is the first **element** of the `orders` **array** which is `{ id: 1, total: 45 }`, the return value would be the sum of `sum + order.total` which equals 45.
